@@ -84,7 +84,6 @@ mvn test -Dtest=ApiTest#getRooms         # run one method
 - HTML report: `target/surefire-reports/index.html`
 - Failure screenshots: `target/screenshots/`
 
-<add a screenshot of the passing report here>
 
 ## Challenges and lessons learned
 
