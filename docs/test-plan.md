@@ -5,7 +5,7 @@
 | **Project** | Shady Meadows B&B test automation |
 | **Application under test** | Restful-booker Platform demo: https://automationintesting.online/ |
 | **Author** | <Your name> |
-| **Version / date** | 1.0 / 4 December 2026 |
+| **Version / date** | 1.0 / 5 December 2026 |
 | **Status** | Executed: 17 of 17 automated tests passing |
 
 ## 1. Introduction
@@ -52,6 +52,7 @@ The site is public and shared, so other users' activity can affect the data it h
 - **API tests:** direct HTTP calls, no browser.
 - **Data-driven tests:** one test method runs against multiple input sets (contact form validation).
 - **Negative testing:** invalid and missing input for every form.
+- **Bug reproduction tests:** a separate suite (testng-bugs.xml) that asserts correct behaviour for defects found manually. It is expected to fail while those defects are open.
 
 ### 4.2 Automation design
 - **Page Object Model:** each page has a class holding its locators and actions, so tests read as plain steps.
@@ -85,6 +86,7 @@ Equivalence partitioning and boundary checks for field lengths (for example phon
 - Test case list (`docs/test-cases.md`)
 - Execution report (`target/surefire-reports/index.html`, screenshot in `docs/`)
 - Failure screenshots (`target/screenshots/`)
+- Bug report
 
 ## 7. Entry and exit criteria
 
@@ -110,6 +112,7 @@ Equivalence partitioning and boundary checks for field lengths (for example phon
 | Admin | TC-A01 to TC-A04 | 4 |
 | API | TC-API01 to TC-API05 | 5 |
 | **Total** | | **17** |
+| **Bug reproduction tests: 12 (9 distinct bugs)** |
 
 ## 9. Risks and mitigations
 
@@ -130,7 +133,7 @@ These are observations made while building the suite, not confirmed defects.
 |---------|--------------|
 | The API returns **403** (not the more common 401) for a wrong password | The test asserts the observed behaviour (403) |
 | The text "Logout" was visible on the page even when not logged in, so it is not a reliable login signal | Login success is checked by the login form disappearing |
-| A 10-digit phone number is rejected; the site requires 11 to 21 characters | Test data uses valid 14-digit numbers; invalid length is covered by TC-C03 |
+| A 10-digit phone number is rejected; the site requires 11 to 21 characters | see BUG-008 in bug-reports.md |
 
 ## 11. Execution results
 
