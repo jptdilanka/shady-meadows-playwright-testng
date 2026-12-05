@@ -140,6 +140,7 @@ These are observations made while building the suite, not confirmed defects.
 | Run date | Tests | Passed | Failed | Notes |
 |----------|-------|--------|--------|-------|
 | 4 Dec 2026 | 17 | 17 | 0 | Chrome, Windows, `mvn clean test` |
+| 5 Dec 2026 | Bug reproduction (`testng-bugs.xml`) | 12 | 0 | 12 | Every failure reproduces a defect: 9 distinct bugs (BUG-007, 008, 009, 010, 011, 012, 013, 014, 024). Failures are expected while the defects are open. |
 
 ## 12. Possible future work
 
