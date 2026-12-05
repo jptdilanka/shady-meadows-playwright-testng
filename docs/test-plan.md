@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | Shady Meadows B&B test automation |
 | **Application under test** | Restful-booker Platform demo: https://automationintesting.online/ |
-| **Author** | <Your name> |
+| **Author** | J.P.Thanuji Dilanka |
 | **Version / date** | 1.0 / 5 December 2026 |
 | **Status** | Executed: 17 of 17 automated tests passing |
 
@@ -101,20 +101,8 @@ Equivalence partitioning and boundary checks for field lengths (for example phon
 - No unresolved defects in the in-scope features, or open ones are documented with severity.
 - The execution report is saved.
 
-## 8. Test cases summary
 
-17 automated tests. Full detail (steps, data, expected results) is in `docs/test-cases.md`.
-
-| Area | Test IDs | Count |
-|------|----------|-------|
-| Contact form | TC-C01, TC-C02, TC-C03 (4 data sets) | 6 |
-| Booking | TC-B01, TC-B02 | 2 |
-| Admin | TC-A01 to TC-A04 | 4 |
-| API | TC-API01 to TC-API05 | 5 |
-| **Total** | | **17** |
-| **Bug reproduction tests: 12 (9 distinct bugs)** |
-
-## 9. Risks and mitigations
+## 8. Risks and mitigations
 
 | Risk | Likelihood | Mitigation |
 |------|-----------|------------|
@@ -125,7 +113,7 @@ Equivalence partitioning and boundary checks for field lengths (for example phon
 | Date picker (calendar) layout changes | Medium | Date selection isolated in one method (`selectRandomDate`) |
 | Validation messages change wording | Medium | Error assertions check for keywords or non-empty errors, not exact text |
 
-## 10. Findings during test development
+## 9. Findings during test development
 
 These are observations made while building the suite, not confirmed defects.
 
@@ -135,12 +123,7 @@ These are observations made while building the suite, not confirmed defects.
 | The text "Logout" was visible on the page even when not logged in, so it is not a reliable login signal | Login success is checked by the login form disappearing |
 | A 10-digit phone number is rejected; the site requires 11 to 21 characters | see BUG-008 in bug-reports.md |
 
-## 11. Execution results
 
-| Run date | Tests | Passed | Failed | Notes |
-|----------|-------|--------|--------|-------|
-| 4 Dec 2026 | 17 | 17 | 0 | Chrome, Windows, `mvn clean test` |
-| 5 Dec 2026 | 12 | 0 | 12 | Bug reproduction `testng-bugs.xml` |
 
 ## 12. Possible future work
 
