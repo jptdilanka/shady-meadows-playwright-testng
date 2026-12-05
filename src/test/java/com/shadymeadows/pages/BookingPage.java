@@ -42,10 +42,20 @@ public class BookingPage {
     }
 
 
-    public void selectRandomDate() {
+    public int selectRandomDate() {
+        int monthsAhead = ThreadLocalRandom.current().nextInt(1, 11);
+        goToMonthsAhead(monthsAhead);
         Locator cells = page.locator(".rbc-month-row .rbc-day-bg:not(.rbc-off-range-bg)");
         cells.first().waitFor();
-        int index = cells.count() - 1 - ThreadLocalRandom.current().nextInt(0, 14);
+        cells.nth(ThreadLocalRandom.current().nextInt(cells.count())).click();
+        return monthsAhead;
+    }
+
+    public void goToMonthsAhead(int months) {
+        Locator next = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Next"));
+        for (int i = 0; i < months; i++) {
+            next.click();
+        }
     }
 
     public void clickReserve() {
@@ -75,4 +85,15 @@ public class BookingPage {
         error.waitFor();
         return error.innerText();
     }
+    /** Returns the validation text if it appears within 2 seconds, otherwise null. */
+    public String tryGetErrorMessage() {
+        Locator error = errorAlert.first();
+        try {
+            error.waitFor(new Locator.WaitForOptions().setTimeout(2_000));
+            return error.innerText();
+        } catch (PlaywrightException e) {
+            return null;
+        }
+    }
+
 }

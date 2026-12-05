@@ -5,6 +5,7 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import com.shadymeadows.config.Config;
 import java.util.regex.Pattern;
+import com.microsoft.playwright.PlaywrightException;
 
 /** Page Object for the public home page: room list + contact form. */
 public class HomePage {
@@ -75,5 +76,43 @@ public class HomePage {
                 .first()
                 .click();
         return new BookingPage(page);
+    }
+    public boolean isErrorDisplayed(int timeoutMs) {
+        try {
+            errorAlert.first().waitFor(new Locator.WaitForOptions().setTimeout(timeoutMs));
+            return true;
+        } catch (PlaywrightException e) {
+            return false;
+        }
+    }
+
+    public boolean isSuccessDisplayed(int timeoutMs) {
+        try {
+            page.getByText("Thanks for getting in touch").first()
+                    .waitFor(new Locator.WaitForOptions().setTimeout(timeoutMs));
+            return true;
+        } catch (PlaywrightException e) {
+            return false;
+        }
+    }
+
+    /** Each non-empty line of the red validation box, trimmed. */
+    public java.util.List<String> getErrorLines() {
+        String text = getErrorMessage();
+        return java.util.Arrays.stream(text.split("\\R"))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .toList();
+    }
+
+    /** Text of the whole confirmation block (the parent of the "Thanks..." heading). */
+    public String getConfirmationBlockText() {
+        Locator thanks = page.getByText("Thanks for getting in touch").first();
+        thanks.waitFor();
+        return thanks.locator("xpath=..").innerText();
+    }
+
+    public String getBodyText() {
+        return page.locator("body").innerText();
     }
 }

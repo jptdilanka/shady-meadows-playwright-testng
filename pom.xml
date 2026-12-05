@@ -16,6 +16,7 @@
         <playwright.version>1.49.0</playwright.version>
         <testng.version>7.10.2</testng.version>
         <gson.version>2.10.1</gson.version>
+        <suiteFile>testng.xml</suiteFile>
     </properties>
 
     <dependencies>
@@ -45,7 +46,7 @@
                 <version>3.2.5</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                        <suiteXmlFile>${suiteFile}</suiteXmlFile>
                     </suiteXmlFiles>
                 </configuration>
             </plugin>

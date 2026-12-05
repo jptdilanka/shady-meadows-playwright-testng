@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Bug Reproduction Suite" verbose="1">
+    <test name="Bug reproduction tests">
+        <classes>
+            <class name="com.shadymeadows.tests.BugContactTest"/>
+            <class name="com.shadymeadows.tests.BugBookingTest"/>
+        </classes>
+    </test>
+</suite>
